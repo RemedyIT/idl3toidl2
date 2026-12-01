@@ -1,0 +1,3 @@
+component C {};
+valuetype K { public long id; };
+home H manages C primarykey K { factory create(in long id); };

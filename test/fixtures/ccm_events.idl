@@ -1,0 +1,57 @@
+// Event types, inheritance and keyless homes.
+module Events {
+  interface Control {
+    void start();
+  };
+
+  eventtype Tick {
+    public long count;
+  };
+
+  eventtype Alarm : Tick {
+    public string reason;
+  };
+
+  abstract eventtype Notice {};
+
+  eventtype Late;
+
+  component Clock supports Control {
+    publishes Tick ticks;
+    emits Alarm alarm_out;
+    consumes Late late_in;
+    readonly attribute long rate;
+  };
+
+  eventtype Late {
+    public long delay;
+  };
+
+  component ExtendedClock : Clock {
+    consumes Alarm alarms;
+    uses Control controller;
+    attribute string zone;
+  };
+
+  home ClockHome manages Clock {
+    factory create_at(in long rate);
+    long clocks();
+    attribute boolean running;
+  };
+
+  home ExtendedClockHome : ClockHome supports Control manages ExtendedClock {};
+};
+
+// Lightweight CCM allows facets/receptacles of local interfaces; these are
+// not representable in the (remote) equivalent interface.
+module LocalPorts {
+  local interface Scheduler {
+    void schedule(in long delay);
+  };
+
+  component Timer {
+    provides Scheduler sched;
+    uses multiple Scheduler peers;
+    attribute long period;
+  };
+};

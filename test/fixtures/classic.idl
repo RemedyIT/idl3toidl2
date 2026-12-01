@@ -1,0 +1,100 @@
+// Classic IDL2 must pass through unchanged in meaning.
+#pragma prefix "remedy.nl"
+
+module Classic {
+  enum Color { red, green, blue };
+  const Color DEFAULT_COLOR = green;
+  const long OFFSET = -300;
+  const long LIMIT = OFFSET + 4000;
+  const long SHIFTED = LIMIT << 2;
+  const unsigned long MASK = ~0;
+  const string GREETING = "say \"hi\"\n";
+  const wstring WIDE = L"wide";
+  const char LETTER = 'x';
+  const boolean FLAG = TRUE;
+  const double RATIO = 1.5e3;
+  const fixed PRICE = 12.34d;
+
+  typedef long Matrix[3][LIMIT];
+  typedef sequence<Color, 4> Colors;
+  typedef string<16> Name;
+  typedef sequence<Name, 8> Names;
+  typedef fixed<8, 2> Amount;
+  native Handle;
+
+  struct Point {
+    long x;
+    long y;
+  };
+
+  struct Tree;
+  typedef sequence<Tree> Forest;
+  struct Tree {
+    string label;
+    Forest children;
+  };
+
+  union Value switch (Color) {
+    case red: long number;
+    case green:
+    case blue: string text;
+  };
+
+  union Choice switch (char) {
+    case 'a': long a;
+    default: Point p;
+  };
+
+  exception Failure {
+    string reason;
+    long code;
+  };
+
+  interface Base {
+    readonly attribute long id;
+  };
+
+  interface Shape;
+  interface Shape : Base {
+    typedef sequence<Point> Points;
+    attribute string name getraises (Failure) setraises (Failure);
+    oneway void ping();
+    Points outline(in long detail, out Point centre, inout Color fill) raises (Failure);
+    void tagged(in string tag) context ("user", "ctx*");
+  };
+
+  abstract interface Printable {
+    string print();
+  };
+
+  local interface Executor {
+    void run(in Handle h);
+  };
+
+  valuetype Measure double;
+
+  abstract valuetype Describable supports Printable {
+    string describe();
+  };
+
+  custom valuetype Packed {
+    private long raw;
+  };
+
+  valuetype Sample : Describable {
+    public long value;
+    private Color colour;
+    factory create(in long value) raises (Failure);
+  };
+
+  #pragma version Sample 2.1
+
+  module Inner {
+    #pragma prefix "inner.remedy.nl"
+    struct Nested { Point origin; };
+  };
+
+  module Inner {
+    typedef Nested NestedAlias;
+  };
+};
