@@ -505,7 +505,7 @@ module IDL
         consumer_base = base ? "#{scoped(base)}Consumer" : "#{CCM}::EventConsumerBase"
         blank_line
         scope("interface #{name}Consumer : #{consumer_base}") do
-          line("void push_#{name}(in #{scoped(node)} the_#{name});")
+          line("void push_#{name}(in #{scoped(node)} the_#{name.downcase});")
         end
       end
 

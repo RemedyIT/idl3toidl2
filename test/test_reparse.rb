@@ -67,6 +67,10 @@ class ReparseTest < Minitest::Test
     assert_equal ['Components::EventBase'], tick.bases.map(&:scoped_name)
     assert_equal ['Events::Tick'], events.resolve('Alarm').bases.map(&:scoped_name)
     assert_equal ['Events::TickConsumer'], events.resolve('AlarmConsumer').bases.map(&:scoped_name)
+    # CORBA 3.4 Part 3, 6.7.1.1: void push_B (in B the_b);
+    push = events.resolve('AlarmConsumer').operations.first
+    assert_equal 'push_Alarm', push.name.to_s
+    assert_equal 'the_alarm', push.params.first.name.to_s
   end
 
   private

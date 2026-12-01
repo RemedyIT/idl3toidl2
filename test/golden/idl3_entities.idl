@@ -29,7 +29,7 @@ valuetype Changed : ::Components::EventBase {
 };
 
 interface ChangedConsumer : ::Components::EventConsumerBase {
-  void push_Changed(in ::Changed the_Changed);
+  void push_Changed(in ::Changed the_changed);
 };
 
 interface Worker : ::Components::CCMObject, ::Control {

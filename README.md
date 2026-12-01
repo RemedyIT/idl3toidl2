@@ -16,7 +16,7 @@ in meaning; CCM declarations are replaced by their equivalent IDL:
 | `emits E e`                       | `connect_e(in EConsumer)`, `disconnect_e()`                                     |
 | `publishes E p`                   | `subscribe_p(in EConsumer)` returning a `Cookie`, `unsubscribe_p(in Cookie)`    |
 | `consumes E c`                    | `EConsumer get_consumer_c()`                                                    |
-| `eventtype E`                     | `valuetype E : Components::EventBase` and `interface EConsumer : Components::EventConsumerBase { void push_E(in E the_E); }` (a derived eventtype's consumer derives from the base eventtype's consumer) |
+| `eventtype E`                     | `valuetype E : Components::EventBase` and `interface EConsumer : Components::EventConsumerBase { void push_E(in E the_e); }` (a derived eventtype's consumer derives from the base eventtype's consumer) |
 | `home H manages C [primarykey K]` | `HExplicit`, `HImplicit` and `interface H : HExplicit, HImplicit`; factories add `Components::CreateFailure`, finders add `Components::FinderFailure` |
 | `porttype` / `port` / `mirrorport`| the porttype's facets, receptacles and attributes expanded into the component, named `<port>_<name>`; a mirror port swaps facets and receptacles |
 | `connector`                       | mapped like a component                                                         |

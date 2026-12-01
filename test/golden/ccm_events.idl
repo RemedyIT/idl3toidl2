@@ -13,7 +13,7 @@ module Events {
   };
 
   interface TickConsumer : ::Components::EventConsumerBase {
-    void push_Tick(in ::Events::Tick the_Tick);
+    void push_Tick(in ::Events::Tick the_tick);
   };
 
   valuetype Alarm : ::Events::Tick {
@@ -21,13 +21,13 @@ module Events {
   };
 
   interface AlarmConsumer : ::Events::TickConsumer {
-    void push_Alarm(in ::Events::Alarm the_Alarm);
+    void push_Alarm(in ::Events::Alarm the_alarm);
   };
 
   abstract valuetype Notice : ::Components::EventBase {};
 
   interface NoticeConsumer : ::Components::EventConsumerBase {
-    void push_Notice(in ::Events::Notice the_Notice);
+    void push_Notice(in ::Events::Notice the_notice);
   };
 
   valuetype Late;
@@ -47,7 +47,7 @@ module Events {
   };
 
   interface LateConsumer : ::Components::EventConsumerBase {
-    void push_Late(in ::Events::Late the_Late);
+    void push_Late(in ::Events::Late the_late);
   };
 
   interface ExtendedClock : ::Events::Clock {
