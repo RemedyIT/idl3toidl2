@@ -1,0 +1,49 @@
+// Minimal Components module used by the idl3toidl2 tests to reparse the
+// generated equivalent IDL. It only declares what the CCM equivalent IDL
+// mapping references; it is not a replacement for a full CCM Components.idl.
+
+#if !defined (IDL3TOIDL2_TEST_COMPONENTS_IDL)
+#define IDL3TOIDL2_TEST_COMPONENTS_IDL
+
+module Components {
+  typedef sequence<octet> OctetSeq;
+
+  valuetype Cookie {
+    private OctetSeq cookieValue;
+  };
+
+  abstract valuetype EventBase {};
+  abstract valuetype PrimaryKeyBase {};
+
+  exception AlreadyConnected {};
+  exception InvalidConnection {};
+  exception NoConnection {};
+  exception ExceededConnectionLimit {};
+  exception BadEventType {};
+  exception CreateFailure {};
+  exception FinderFailure {};
+  exception RemoveFailure {};
+  exception DuplicateKeyValue {};
+  exception InvalidKey {};
+  exception UnknownKeyValue {};
+
+  interface EventConsumerBase {
+    void push_event(in EventBase evt) raises (BadEventType);
+  };
+
+  interface CCMObject;
+
+  interface CCMHome {
+    void remove_component(in CCMObject comp) raises (RemoveFailure);
+  };
+
+  interface KeylessCCMHome {
+    CCMObject create_component() raises (CreateFailure);
+  };
+
+  interface CCMObject {
+    CCMHome get_ccm_home();
+  };
+};
+
+#endif

@@ -1,0 +1,6 @@
+/.bundle/
+/Gemfile.lock
+/pkg/
+/vendor/
+/_ridl/
+*_IDL2.idl
